@@ -9,6 +9,8 @@ import importlib.util
 import io
 import json
 import os
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -117,6 +119,32 @@ class CheckKbExportTests(unittest.TestCase):
     def test_missing_directory_exits_zero(self):
         self.assertEqual(self.module.check(self.root), [])
         self.assertEqual(self.run_main(), 0)
+
+    def test_explicit_denylist_file_unavailable_fails_cli(self):
+        self.happy().write_manifest()
+        for path in (self.root / "missing-denylist.txt", self.root):
+            with self.subTest(path=path.name):
+                env = dict(os.environ, KB_EXPORT_DENYLIST_FILE=str(path))
+                run = subprocess.run(
+                    [sys.executable, str(MODULE_PATH), str(self.root)],
+                    env=env, capture_output=True, text=True, check=False,
+                )
+                self.assertNotEqual(run.returncode, 0)
+                self.assertNotIn(str(path), run.stderr + run.stdout)
+
+    def test_explicit_denylist_file_is_enforced(self):
+        fx = self.happy()
+        fx.add_note("exp-003", note_text("exp-003", body="example-deny-value\n"))
+        fx.write_manifest()
+        denylist = self.root / "denylist.txt"
+        denylist.write_text("example-deny-value\n", encoding="utf-8")
+        env = dict(os.environ, KB_EXPORT_DENYLIST_FILE=str(denylist))
+        run = subprocess.run(
+            [sys.executable, str(MODULE_PATH), str(self.root)],
+            env=env, capture_output=True, text=True, check=False,
+        )
+        self.assertNotEqual(run.returncode, 0)
+        self.assertNotIn("example-deny-value", run.stderr + run.stdout)
 
     def test_happy_path(self):
         self.happy().write_manifest()

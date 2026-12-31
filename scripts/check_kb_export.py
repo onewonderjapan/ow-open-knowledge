@@ -77,12 +77,19 @@ LOCAL_DENYLIST_DEFAULT = Path(__file__).resolve().parent / "kb_export_denylist.l
 
 
 def load_local_denylist() -> tuple[str, ...]:
-    """環境変数とローカルファイル（未コミット）から組織固有の禁止語を読む。無ければ空。"""
+    """環境変数とローカルファイル（未コミット）から組織固有の禁止語を読む。未指定なら任意、明示指定が不正なら失敗。"""
     terms: list[str] = []
     terms.extend(os.environ.get(LOCAL_DENYLIST_ENV, "").splitlines())
-    path = Path(os.environ[LOCAL_DENYLIST_FILE_ENV]) if os.environ.get(LOCAL_DENYLIST_FILE_ENV) else LOCAL_DENYLIST_DEFAULT
-    if path.is_file():
-        terms.extend(path.read_text(encoding="utf-8").splitlines())
+    configured = os.environ.get(LOCAL_DENYLIST_FILE_ENV)
+    path = Path(configured) if configured is not None else LOCAL_DENYLIST_DEFAULT
+    try:
+        if configured is not None and (not configured.strip() or not path.is_file()):
+            raise RuntimeError("Configured KB_EXPORT_DENYLIST_FILE is not a readable file")
+        if path.is_file():
+            terms.extend(path.read_text(encoding="utf-8").splitlines())
+    except (OSError, UnicodeError):
+        # Configuration paths and denylist terms must not be exposed in CI logs.
+        raise RuntimeError("Cannot read local KB export denylist") from None
     out = []
     for term in terms:
         term = term.split("#", 1)[0].strip()
