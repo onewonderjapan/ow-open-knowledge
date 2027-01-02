@@ -7,6 +7,15 @@
 
 ## [Unreleased]
 
+### Removed
+
+- 从 main 移除 bot 协作工作流内容（按机主 2026-10-10 决定：工作流程不属于公开知识）：`grok-inbox/`、`grok-feedback/`、`claude-review/`、`docs/bot-handbooks/`、`docs/multi-bot-periodic-collab-plan*.md`，以及 CONTRIBUTING.md 的「Bot 协作轨」一节。只删除当前树，不改写 git 历史。
+- `knowledge-notes/` 曾于 2026-10-10 撤下 3 篇；合并 `main` 后保留 `#19`（2026-11-08，`source_commit: d0e5e17`）的较新公开导出（5 篇），并保留本 PR 的 `knowledge-notes/LICENSE`（MIT）与 `scrub_patterns` 占位符脱敏。是否再次降级留待知识库侧重新导出决定。
+
+### Added
+
+- `knowledge-notes/LICENSE`：公开笔记以 MIT License 发布，由 exporter 生成并记入 `manifest.json` 的 `files`；`scripts/check_kb_export.py` 相应要求 LICENSE 存在、sha256 一致且为 MIT。
+
 ### Security
 
 - **脱敏层的 PII 漏出路径**（`ai-stack/masking/masker.py`）。修复前，以下四种日文商务文档中的常见写法全部原文穿透，未被打码：
