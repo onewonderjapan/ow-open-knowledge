@@ -10,7 +10,7 @@
 ### Removed
 
 - 从 main 移除 bot 协作工作流内容（按机主 2026-10-10 决定：工作流程不属于公开知识）：`grok-inbox/`、`grok-feedback/`、`claude-review/`、`docs/bot-handbooks/`、`docs/multi-bot-periodic-collab-plan*.md`，以及 CONTRIBUTING.md 的「Bot 协作轨」一节。只删除当前树，不改写 git 历史。
-- `knowledge-notes/` 撤下 3 篇：`gebiz-window-ledger`（主体是内部台账流程，结论未成形）、`judge-human-calibration-rerun`（自家评审系统的批次记录）、`video-gen-model-pilot`（协议未执行、没有结论）。知识库侧已改回 `scope: internal`，由 `kb export-public` 重新导出（4 篇）。
+- `knowledge-notes/` 曾于 2026-10-10 撤下 3 篇；合并 `main` 后保留 `#19`（2026-11-08，`source_commit: d0e5e17`）的较新公开导出（5 篇），并保留本 PR 的 `knowledge-notes/LICENSE`（MIT）与 `scrub_patterns` 占位符脱敏。是否再次降级留待知识库侧重新导出决定。
 
 ### Added
 

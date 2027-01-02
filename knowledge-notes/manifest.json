@@ -1,10 +1,10 @@
 {
-  "count": 4,
-  "exported_at": "2026-10-10",
+  "count": 5,
+  "exported_at": "2026-11-08",
   "files": [
     {
       "path": "INDEX.md",
-      "sha256": "cda5d0bea3cda224fdedf1ca862423d51ac5c7512b562cb98f3898b632ab8942"
+      "sha256": "c42c4d183272ef94acc7eb048cc25974e8f764921100b71ed030361483d6531c"
     },
     {
       "path": "LICENSE",
@@ -12,30 +12,35 @@
     },
     {
       "path": "README.md",
-      "sha256": "0a412f9e96fafe65b069c2e1dd56c653a087071b43b39c18ba941932291c4969"
+      "sha256": "e891b9d2a7a55635a6d2417b4aabb62627e168af7604c256196cc67c47d34938"
     }
   ],
   "generator": "kb export-public",
   "notes": [
     {
       "id": "20260925-codegen-2d-landscape",
-      "path": "gh-research/codegen-2d-landscape.md",
-      "sha256": "54711745e73a7b796a8b022b11defbddc97f1a5003284b683eb18cd29ba3f3f6"
+      "path": "presales-research/codegen-2d-landscape.md",
+      "sha256": "085683c3af7fde7cb41ff35c23b0d1366c7a55e0145356555a0af828211e8262"
+    },
+    {
+      "id": "20260906-gebiz-window-ledger",
+      "path": "presales-research/gebiz-window-ledger.md",
+      "sha256": "8e4d9e0d858f93c11cdaa68a78dc4680036984d613921f9931a3b851ce2d330f"
     },
     {
       "id": "20260925-gh-research-framework",
-      "path": "gh-research/gh-research-framework.md",
-      "sha256": "9477e79fa79112bbc7b8d1bb536028d87d3ab0d94dd140ecaa355b1c10afa19d"
+      "path": "presales-research/gh-research-framework.md",
+      "sha256": "5a9d4f09f4a5d7719047acb2382a6a7e199b5199034f66eec10cf83761c34e89"
     },
     {
       "id": "20260925-render-3d-landscape",
-      "path": "gh-research/render-3d-landscape.md",
-      "sha256": "f146fbdb7143838e5da87f9713d753d64f911950836a83a18fbcb64fada1684d"
+      "path": "presales-research/render-3d-landscape.md",
+      "sha256": "e67f19671898f933fd39d2be1962b60191c8039d2062d9e120d2924eec2e6d37"
     },
     {
-      "id": "20260906-model-blindtest-quadrant",
-      "path": "lab/model-blindtest-quadrant.md",
-      "sha256": "a097ddaf3fa0d3f093df72742912bd9a72465f8dffff729ffe66c3e73b9ad510"
+      "id": "20260905-judge-human-calibration-rerun",
+      "path": "qa-gates/judge-human-calibration-rerun.md",
+      "sha256": "6dd94eadd831bfb93633913aacb34fdca5d7678c0b0d6b28f9b3ffdc1767cb99"
     }
   ],
   "scrub_patterns": [
@@ -52,6 +57,6 @@
     "(`)?(?<![A-Za-z0-9_./~\\\\$:-])//(?:\\d{1,3}(?:\\.\\d{1,3}){3}|[A-Za-z0-9_-]+(?:\\.[A-Za-z0-9_-]+)*(?=/))(?:[A-Za-z0-9_./~\\\\@%+=#${}-]*[A-Za-z0-9_/~\\\\@%+=#${}-])?(?(1)`)",
     "(`)?(?:(?<![A-Za-z0-9_./~\\\\$:-])[A-Za-z0-9_./~\\\\@%+=#${}-]*[/\\\\](?:<internal-repo-names>)(?![A-Za-z0-9_-])(?:[A-Za-z0-9_./~\\\\@%+=#${}-]*[A-Za-z0-9_/~\\\\@%+=#${}-])?|(?<![A-Za-z0-9_./~\\\\$-])(?:<internal-repo-names>)[/\\\\][A-Za-z0-9_./~\\\\@%+=#${}-]*[A-Za-z0-9_/~\\\\@%+=#${}-])(?(1)`)"
   ],
-  "source_commit": "5e40ad1",
+  "source_commit": "d0e5e17",
   "source_repo": "onewonderjapan/knowledge-base"
 }
